@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-4526662811716228">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2027년 최저임금 10,700원을 기준으로 주급·월급·주휴수당·실수령액과 사업주 총 인건비를 계산하는 웹 급여 계산기입니다.">
+  <meta name="theme-color" content="#173f35">
+  <title>2027 급여 계산기 | 로스터현</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <a class="home-link" href="https://nojaky.github.io/">←홈으로</a><br><br>
+      <div><p class="eyebrow">ROASTERHYUN</p><h1>2027 급여 계산기</h1><p class="hero-copy">주급·월급·주휴수당·예상 실수령액과 사업주가 실제 부담할 총 인건비를 확인하세요.</p></div>
+      <div class="minimum-card"><span>2027 최저임금</span><strong>10,700원</strong><small>시간급 · 주휴수당 별도</small></div>
+    </header>
+
+    <section class="notice"><strong>계산 기준</strong><span>월급 계산은 기본근로 174시간과 주휴 35시간을 분리해 적용합니다. 국민연금·건강보험·장기요양·고용보험 요율은 첨부된 보험요율 자료를 반영했습니다.</span></section>
+
+    <section class="calculator-card">
+      <div class="mode-tabs" role="tablist" aria-label="급여 계산 방식">
+        <button class="mode-tab active" type="button" data-mode="weekly" role="tab" aria-selected="true">주급 계산</button>
+        <button class="mode-tab" type="button" data-mode="monthly" role="tab" aria-selected="false">월급 계산</button>
+        <button class="mode-tab" type="button" data-mode="employer" role="tab" aria-selected="false">월급 + 사업주 부담금</button>
+      </div>
+
+      <div class="calculator-grid">
+        <form id="wage-form" novalidate>
+          <div class="form-section">
+            <div class="section-heading"><h2>근무 조건</h2><button class="text-button" id="reset-button" type="button">초기화</button></div>
+            <label class="field"><span>시급</span><div class="input-wrap"><input id="hourly-wage" inputmode="numeric" value="10,700"><b>원</b></div><small>2027년 최저임금은 시간당 10,700원입니다.</small></label>
+            <button id="minimum-button" class="secondary-button full" type="button">2027년 최저임금 적용</button>
+
+            <label id="weekly-hours-field" class="field"><span>1주 소정근로시간</span><div class="input-wrap"><input id="weekly-hours" type="number" min="0" max="168" step="0.5" value="40"><b>시간</b></div><small>휴게시간을 제외한 1주 근무시간입니다.</small></label>
+            <div id="monthly-hours-field" class="monthly-hour-fields hidden">
+              <label class="field"><span>월 기본 근로시간</span><div class="input-wrap"><input id="monthly-regular-hours" type="number" min="0" max="744" step="0.5" value="174"><b>시간</b></div><small>주 40시간 근무 기준 월 기본 근로시간은 약 174시간입니다.</small></label>
+              <label class="field"><span>월 주휴시간</span><div class="input-wrap"><input id="monthly-holiday-hours" type="number" min="0" max="744" step="0.5" value="35"><b>시간</b></div><small>주휴수당을 포함하면 기본 근로시간에 약 35시간이 추가되어 총 209시간이 됩니다.</small></label>
+            </div>
+
+            <label class="check-row"><input id="holiday-pay" type="checkbox" checked><span><strong>주휴수당 포함</strong><small>체크하면 주급은 주휴시간, 월급은 월 주휴시간을 기본 근로시간에 더합니다.</small></span></label>
+
+            <div id="monthly-options" class="monthly-options hidden">
+              <label class="field"><span>월 비과세액</span><div class="input-wrap"><input id="non-taxable" inputmode="numeric" value="200,000"><b>원</b></div><small>식대 등 보험료 산정에서 제외되는 비과세 급여를 입력하세요.</small></label>
+
+              <details class="rate-settings">
+                <summary>근로자 공제 요율 확인·수정</summary>
+                <p>첨부 보험요율 자료 기준입니다. 국민연금은 기준소득월액 1,000원 미만 절사, 하한 41만원·상한 659만원을 반영합니다.</p>
+                <div class="rate-grid">
+                  <label>국민연금<input id="pension-rate" type="number" value="4.75" min="0" step="0.001"><span>%</span></label>
+                  <label>건강보험<input id="health-rate" type="number" value="3.595" min="0" step="0.001"><span>%</span></label>
+                  <label>장기요양보험<input id="care-rate" type="number" value="0.4724" min="0" step="0.0001"><span>%</span></label>
+                  <label>고용보험<input id="employment-rate" type="number" value="0.9" min="0" step="0.01"><span>%</span></label>
+                </div>
+                <label class="field compact"><span>예상 소득세·지방소득세</span><div class="input-wrap"><input id="income-tax" inputmode="numeric" value="0"><b>원</b></div><small>부양가족 수 등에 따라 달라지므로 간이세액표 금액을 직접 입력합니다.</small></label>
+              </details>
+
+              <details id="employer-rate-settings" class="rate-settings hidden" open>
+                <summary>사업주 부담 보험요율</summary>
+                <div class="rate-grid">
+                  <label>국민연금<input id="employer-pension-rate" type="number" value="4.75" min="0" step="0.001"><span>%</span></label>
+                  <label>건강보험<input id="employer-health-rate" type="number" value="3.595" min="0" step="0.001"><span>%</span></label>
+                  <label>장기요양보험<input id="employer-care-rate" type="number" value="0.4724" min="0" step="0.0001"><span>%</span></label>
+                  <label>고용보험 실업급여<input id="employer-employment-rate" type="number" value="0.9" min="0" step="0.01"><span>%</span></label>
+                  <label>사업장 규모<select id="company-size"><option value="0.25">150인 미만</option><option value="0.45">150인 이상 우선지원</option><option value="0.65">150~999인</option><option value="0.85">1,000인 이상·국가·지자체</option></select></label>
+                  <label>고용안정·직업능력<input id="vocational-rate" type="number" value="0.25" min="0" step="0.01"><span>%</span></label>
+                  <label>산재보험 업종요율<input id="accident-rate" type="number" value="0.5" min="0" step="0.001"><span>%</span></label>
+                </div>
+                <p>산재보험에는 업종요율 외 출퇴근 0.06%, 임금채권 0.09%, 석면피해구제 0.006%를 더해 계산합니다.</p>
+              </details>
+            </div>
+          </div>
+          <button class="primary-button" type="submit">계산하기</button>
+        </form>
+
+        <section class="result-panel" aria-live="polite">
+          <p class="result-label" id="result-period">예상 주급</p><strong class="result-total" id="result-total">513,600원</strong><p class="result-caption" id="result-caption">주휴수당을 포함한 세전 금액입니다.</p>
+          <div class="summary-list"><div><span>기본 근로시간</span><b id="regular-hours-result">40시간</b></div><div><span>주휴 인정시간</span><b id="holiday-hours-result">8시간</b></div><div><span>기본급</span><b id="base-pay-result">428,000원</b></div><div><span>주휴수당</span><b id="holiday-pay-result">85,600원</b></div></div>
+
+          <div id="deduction-box" class="deduction-box hidden"><div class="deduction-heading"><span>예상 근로자 공제액</span><b id="deduction-total">0원</b></div><div class="deduction-list"><div><span>국민연금</span><b id="pension-result">0원</b></div><div><span>건강보험</span><b id="health-result">0원</b></div><div><span>장기요양보험</span><b id="care-result">0원</b></div><div><span>고용보험</span><b id="employment-result">0원</b></div><div><span>소득세·지방소득세</span><b id="tax-result">0원</b></div></div><div class="net-pay"><span>예상 실수령액</span><strong id="net-pay-result">0원</strong></div></div>
+
+          <div id="employer-box" class="deduction-box hidden"><div class="deduction-heading"><span>사업주 부담 보험료</span><b id="employer-insurance-total">0원</b></div><div class="deduction-list"><div><span>국민연금</span><b id="employer-pension-result">0원</b></div><div><span>건강보험</span><b id="employer-health-result">0원</b></div><div><span>장기요양보험</span><b id="employer-care-result">0원</b></div><div><span>고용보험</span><b id="employer-employment-result">0원</b></div><div><span>산재보험</span><b id="employer-accident-result">0원</b></div></div><div class="cost-row"><span>직원 세전 월급</span><b id="employer-gross-pay">0원</b></div><div class="net-pay"><span>사업주 총 지출</span><strong id="employer-total-cost">0원</strong></div></div>
+          <div class="formula-box" id="formula-box">10,700원 × (40시간 + 주휴 8시간)</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="guide-grid"><article><h2>월 209시간 기준</h2><p>주 40시간 근무자는 기본근로 약 174시간과 유급주휴 약 35시간을 합해 월 209시간으로 계산합니다.</p></article><article><h2>사업주 부담금</h2><p>직원 세전 월급 외에 국민연금·건강보험·장기요양·고용보험과 사업주 전액 부담 산재보험이 추가됩니다.</p></article><article><h2>확인 사항</h2><p>산재보험은 업종과 개별실적에 따라 크게 달라집니다. 실제 신고·급여대장 작성 시 노무·세무 전문가 자료와 비교하세요.</p></article></section>
+    <footer><p>©로스터현 · 개인정보를 저장하거나 전송하지 않습니다.</p><a href="https://talk.naver.com/ct/wcbwvv" target="_blank" rel="noopener noreferrer">톡톡 문의</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
